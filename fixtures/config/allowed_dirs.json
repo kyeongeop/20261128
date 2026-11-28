@@ -1,0 +1,16 @@
+{
+  "allowed_dirs": [
+    "$ORIGIN/lib",
+    "$ORIGIN/../vendor",
+    "/opt/app/lib"
+  ],
+  "allow_system_defaults": true,
+  "system_libs": [
+    "libc.so.6",
+    "libm.so.6",
+    "libdl.so.2",
+    "libpthread.so.0",
+    "librt.so.1",
+    "libgcc_s.so.1"
+  ]
+}
