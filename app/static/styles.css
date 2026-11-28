@@ -1,0 +1,172 @@
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --border: #d9dee5;
+  --text: #1f2733;
+  --muted: #6b7686;
+  --primary: #2563eb;
+  --support: #15803d;
+  --support-bg: #dcfce7;
+  --refute: #b91c1c;
+  --refute-bg: #fee2e2;
+  --unknown: #854d0e;
+  --unknown-bg: #fef3c7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  padding: 18px 28px 10px;
+}
+
+.topbar h1 { margin: 0; font-size: 22px; }
+.subtitle { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 18px;
+  padding: 14px 28px 32px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.panel-head h2 { margin: 0; font-size: 16px; }
+
+.btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btn:hover { background: #f0f3f7; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-danger { color: var(--refute); border-color: #f3b9b9; }
+
+.hypothesis-list { display: flex; flex-direction: column; gap: 8px; }
+
+.hypothesis-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.hypothesis-card:hover { border-color: var(--primary); }
+.hypothesis-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.hypothesis-card h3 { margin: 0 0 4px; font-size: 14px; }
+.hypothesis-card p { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+
+.mini-counts { display: flex; gap: 6px; font-size: 12px; flex-wrap: wrap; }
+.mini-counts span { padding: 1px 8px; border-radius: 999px; }
+
+.inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.inline-form input, .inline-form textarea, dialog textarea, dialog input[type="text"] {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  font: inherit;
+}
+.form-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.hidden { display: none !important; }
+
+.stance-summary {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.stance-summary span { padding: 3px 12px; border-radius: 999px; font-weight: 600; }
+
+.timeline { display: flex; flex-direction: column; gap: 10px; }
+
+.event-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  gap: 12px;
+}
+.event-time {
+  min-width: 145px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.event-body { flex: 1; }
+.event-body h3 { margin: 0 0 4px; font-size: 14px; }
+.event-body p { margin: 2px 0; font-size: 13px; }
+.event-source { color: var(--muted); font-size: 12px; }
+
+.badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.badge.support { background: var(--support-bg); color: var(--support); }
+.badge.refute { background: var(--refute-bg); color: var(--refute); }
+.badge.unknown { background: var(--unknown-bg); color: var(--unknown); }
+.badge.none { background: #eef1f4; color: var(--muted); }
+
+.assessment-reason {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--border);
+  background: #f8fafc;
+  font-size: 13px;
+  border-radius: 0 6px 6px 0;
+}
+.assessment-reason.support { border-left-color: var(--support); }
+.assessment-reason.refute { border-left-color: var(--refute); }
+.assessment-reason.unknown { border-left-color: #ca8a04; }
+
+.empty-hint { color: var(--muted); font-size: 13px; }
+
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: min(460px, 92vw);
+  padding: 20px;
+}
+dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+dialog h3 { margin: 0 0 14px; font-size: 16px; }
+.stance-group { border: none; padding: 0; margin: 0 0 14px; display: flex; gap: 16px; }
+.reason-label { font-size: 13px; font-weight: 600; }
+#assessment-reason { width: 100%; margin-top: 6px; }
+dialog .form-actions { margin-top: 14px; }

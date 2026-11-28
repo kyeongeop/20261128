@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>事故时间线 · 假设与证据关联</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>事故时间线</h1>
+    <p class="subtitle">在不同假设下为事件标注支持 / 反驳 / 未知，判断与原始事件分离存储</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel hypotheses-panel">
+      <div class="panel-head">
+        <h2>假设卡片</h2>
+        <button id="new-hypothesis-btn" class="btn btn-primary" type="button">+ 新假设</button>
+      </div>
+      <div id="hypothesis-list" class="hypothesis-list"></div>
+
+      <form id="hypothesis-form" class="inline-form hidden">
+        <input id="hypothesis-title" maxlength="200" placeholder="假设标题" required />
+        <textarea id="hypothesis-desc" rows="2" placeholder="假设描述（可选）"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">保存</button>
+          <button type="button" class="btn" data-cancel="hypothesis-form">取消</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel timeline-panel">
+      <div class="panel-head">
+        <h2 id="current-hypothesis-title">请选择一个假设</h2>
+        <div class="panel-actions">
+          <button id="new-event-btn" class="btn" type="button">+ 新事件</button>
+        </div>
+      </div>
+      <div id="stance-summary" class="stance-summary hidden"></div>
+
+      <form id="event-form" class="inline-form hidden">
+        <input id="event-title" maxlength="200" placeholder="事件标题" required />
+        <input id="event-time" type="datetime-local" required />
+        <input id="event-source" maxlength="300" placeholder="来源（可选）" />
+        <textarea id="event-desc" rows="2" placeholder="事件描述（可选）"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">保存事件</button>
+          <button type="button" class="btn" data-cancel="event-form">取消</button>
+        </div>
+      </form>
+
+      <div id="timeline" class="timeline">
+        <p class="empty-hint">左侧选择或新建一个假设后，这里会展示证据时间线。</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="assessment-dialog">
+    <form id="assessment-form" method="dialog">
+      <h3 id="assessment-dialog-title">标注事件</h3>
+      <fieldset class="stance-group">
+        <legend>判断</legend>
+        <label><input type="radio" name="stance" value="support" required /> 支持</label>
+        <label><input type="radio" name="stance" value="refute" /> 反驳</label>
+        <label><input type="radio" name="stance" value="unknown" /> 未知</label>
+      </fieldset>
+      <label class="reason-label" for="assessment-reason">理由</label>
+      <textarea id="assessment-reason" rows="4" placeholder="为什么这样判断？" required></textarea>
+      <div class="form-actions">
+        <button type="button" id="assessment-delete" class="btn btn-danger hidden">清除判断</button>
+        <button type="submit" class="btn btn-primary">保存判断</button>
+        <button type="button" class="btn" id="assessment-cancel">取消</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
