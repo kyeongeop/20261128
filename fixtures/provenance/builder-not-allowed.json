@@ -1,0 +1,5 @@
+{
+  "builderId": "public-builder",
+  "artifactDigest": "sha256:650f2ba18e9a25ea9f5ac423375dca6e057bbd75dec7666a521584194a57fbdb",
+  "materials": {"git+https://git.internal/widget/src/widget.c": "sha256:f02e9f571a88398a833c02eb13755f5e834dd5871618ca2ee15d9511c1023f3a"}
+}

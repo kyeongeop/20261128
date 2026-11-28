@@ -1,0 +1,5 @@
+{
+  "builderId": "internal-builder",
+  "artifactDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "materials": {"git+https://git.internal/widget/src/widget.c": "sha256:f02e9f571a88398a833c02eb13755f5e834dd5871618ca2ee15d9511c1023f3a"}
+}

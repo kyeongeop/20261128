@@ -1,0 +1,18 @@
+[package]
+name = "release-provenance"
+version = "0.1.0"
+edition = "2024"
+description = "Provenance verification for release artifacts"
+
+[lib]
+name = "release_provenance"
+path = "src/lib.rs"
+
+[[bin]]
+name = "release-provenance"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+object = { version = "0.36", default-features = false, features = ["read"] }

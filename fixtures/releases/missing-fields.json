@@ -1,0 +1,6 @@
+{
+  "package": {"name": "widget", "version": "1.0.0"},
+  "builder": "internal-builder",
+  "artifact": "../artifacts/widget.o",
+  "provenance": "../provenance/missing-fields.json"
+}
