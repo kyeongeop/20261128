@@ -1,0 +1,44 @@
+[
+  {
+    "product": "payments-gateway",
+    "version": "1.2.0",
+    "released_at": "2026-10-01T09:00:00Z",
+    "yanked": false
+  },
+  {
+    "product": "payments-gateway",
+    "version": "1.2.1",
+    "released_at": "2026-10-20T09:00:00Z",
+    "yanked": true
+  },
+  {
+    "product": "payments-gateway",
+    "version": "1.3.0",
+    "released_at": "2026-11-10T09:00:00Z",
+    "yanked": false
+  },
+  {
+    "product": "payments-gateway",
+    "version": "1.4.0",
+    "released_at": "2026-11-25T09:00:00Z",
+    "yanked": false
+  },
+  {
+    "product": "checkout-service",
+    "version": "3.1.0",
+    "released_at": "2026-11-20T09:00:00Z",
+    "yanked": false
+  },
+  {
+    "product": "billing-jobs",
+    "version": "2.5.0",
+    "released_at": "2026-11-22T09:00:00Z",
+    "yanked": false
+  },
+  {
+    "product": "finance-report",
+    "version": "0.9.0",
+    "released_at": "2026-11-23T09:00:00Z",
+    "yanked": false
+  }
+]

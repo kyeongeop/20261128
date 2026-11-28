@@ -1,0 +1,23 @@
+[
+  {
+    "artifact_id": "art-pg-140-bin",
+    "product": "payments-gateway",
+    "version": "1.4.0",
+    "blob_path": "blobs/payments-gateway-1.4.0",
+    "sha256": "ea76cd10acb1c1bd9f9000cae05f485b16d123cc4a2d9188d27695dc1e46ee6b"
+  },
+  {
+    "artifact_id": "art-pg-140-lib",
+    "product": "payments-gateway",
+    "version": "1.4.0",
+    "blob_path": "blobs/libpayments-gateway-1.4.0.so",
+    "sha256": "1a68f2f70d84673a80bc6f8b4e6def23df63bb29c424e13ca28880ae6fb14e60"
+  },
+  {
+    "artifact_id": "art-pg-130-bin",
+    "product": "payments-gateway",
+    "version": "1.3.0",
+    "blob_path": "blobs/payments-gateway-1.3.0",
+    "sha256": "be7faaf9fbb8f6fd305e40332a183266bf266024ba7fa2dca0bfca55f4193218"
+  }
+]

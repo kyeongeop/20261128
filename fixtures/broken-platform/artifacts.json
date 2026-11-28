@@ -1,0 +1,9 @@
+[
+  {
+    "artifact_id": "art-broken",
+    "product": "payments-gateway",
+    "version": "1.4.0",
+    "blob_path": "blobs/payments-gateway-broken",
+    "sha256": "73dc491e940fa691daa1f682ec0bedf5dcf49ee80cf82dc68c1b074cd3309a50"
+  }
+]

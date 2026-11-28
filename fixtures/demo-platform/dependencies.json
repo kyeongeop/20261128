@@ -1,0 +1,20 @@
+[
+  {
+    "dependent_product": "checkout-service",
+    "dependent_version": "3.1.0",
+    "depends_on_product": "payments-gateway",
+    "depends_on_version": "1.4.0"
+  },
+  {
+    "dependent_product": "billing-jobs",
+    "dependent_version": "2.5.0",
+    "depends_on_product": "checkout-service",
+    "depends_on_version": "3.1.0"
+  },
+  {
+    "dependent_product": "finance-report",
+    "dependent_version": "0.9.0",
+    "depends_on_product": "billing-jobs",
+    "depends_on_version": "2.5.0"
+  }
+]

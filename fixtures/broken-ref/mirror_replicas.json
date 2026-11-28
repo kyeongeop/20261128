@@ -1,0 +1,9 @@
+[
+  {
+    "replica_id": "mirror-ghost",
+    "region": "cn-north",
+    "product": "payments-gateway",
+    "version": "9.9.9",
+    "auto_sync": true
+  }
+]

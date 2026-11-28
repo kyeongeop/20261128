@@ -1,0 +1,16 @@
+[
+  {
+    "environment_id": "env-staging",
+    "name": "预发环境",
+    "product": "payments-gateway",
+    "version": "1.4.0",
+    "auto_rebuild": true
+  },
+  {
+    "environment_id": "env-perf",
+    "name": "性能压测环境",
+    "product": "payments-gateway",
+    "version": "1.4.0",
+    "auto_rebuild": false
+  }
+]

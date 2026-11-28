@@ -1,0 +1,16 @@
+[
+  {
+    "replica_id": "mirror-cn-east",
+    "region": "cn-east",
+    "product": "payments-gateway",
+    "version": "1.4.0",
+    "auto_sync": true
+  },
+  {
+    "replica_id": "mirror-eu-central",
+    "region": "eu-central",
+    "product": "payments-gateway",
+    "version": "1.4.0",
+    "auto_sync": false
+  }
+]
