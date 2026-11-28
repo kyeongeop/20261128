@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeamShare · 批量撤销分享</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">TEAMSHARE SECURITY</p>
+      <h1>批量撤销分享</h1>
+      <p class="subtitle">按负责人、目录、创建时间和链接状态收敛暴露面。</p>
+    </div>
+    <div class="process-badge"><span></span>单进程 · 原子事务</div>
+  </header>
+
+  <main>
+    <section class="panel filter-panel" aria-labelledby="filter-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="filter-title">筛选链接</h2>
+          <p>目录筛选包含其全部子目录；留空表示不限。</p>
+        </div>
+        <button class="text-button" id="reset-button" type="button">重置条件</button>
+      </div>
+      <form id="filter-form">
+        <label>
+          <span>负责人</span>
+          <input id="owner-input" name="owner" placeholder="例如 alice@example.com" autocomplete="off">
+        </label>
+        <label>
+          <span>目录</span>
+          <input id="directory-input" name="directory" placeholder="例如 /财务/2026" autocomplete="off">
+        </label>
+        <label>
+          <span>链接状态</span>
+          <select id="status-select" name="status">
+            <option value="active">生效中</option>
+            <option value="expired">已过期</option>
+            <option value="revoked">已撤销</option>
+            <option value="all">全部状态</option>
+          </select>
+        </label>
+        <label>
+          <span>创建时间起</span>
+          <input id="created-from-input" name="createdFrom" type="datetime-local">
+        </label>
+        <label>
+          <span>创建时间止</span>
+          <input id="created-to-input" name="createdTo" type="datetime-local">
+        </label>
+        <div class="filter-actions">
+          <button class="secondary-button" id="list-button" type="submit">查询链接</button>
+          <button class="primary-button" id="preview-button" type="button">预览影响</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="preview-grid" aria-live="polite">
+      <article class="panel preview-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>撤销预览</h2>
+            <p>提交前核对受影响范围，预览不会修改任何链接。</p>
+          </div>
+          <span class="count-badge" id="preview-badge">未预览</span>
+        </div>
+        <div class="metric-row">
+          <div class="metric">
+            <strong id="affected-file-count">—</strong>
+            <span>受影响文件</span>
+          </div>
+          <div class="metric">
+            <strong id="affected-share-count">—</strong>
+            <span>将撤销链接</span>
+          </div>
+        </div>
+        <div id="preview-empty" class="empty-state">
+          设置筛选条件后点击“预览影响”。
+        </div>
+        <div id="preview-content" class="preview-content" hidden>
+          <p class="preview-summary" id="preview-summary"></p>
+          <div class="table-wrap compact">
+            <table>
+              <thead><tr><th>文件</th><th>目录</th><th>链接数</th></tr></thead>
+              <tbody id="preview-files-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel commit-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>确认撤销</h2>
+            <p>全部成功或全部回滚，并写入不可删除的审计记录。</p>
+          </div>
+        </div>
+        <label class="reason-label" for="reason-input">
+          <span>撤销原因 <b>必填</b></span>
+          <textarea id="reason-input" maxlength="500" rows="4" placeholder="例如：安全事件 INC-2026-042 处置，停止外部暴露"></textarea>
+        </label>
+        <div class="reason-meta"><span id="reason-help">原因会随审计记录永久保留。</span><span id="reason-count">0 / 500</span></div>
+        <div id="action-message" class="message" role="status" hidden></div>
+        <button class="danger-button" id="confirm-button" type="button" disabled>确认批量撤销</button>
+        <p class="guard-note">提交时会再次校验预览数量；如范围已变化将被拒绝。</p>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="shares-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="shares-title">匹配的分享链接</h2>
+          <p id="shares-summary">加载中…</p>
+        </div>
+        <button class="text-button" id="refresh-button" type="button">刷新</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>状态</th><th>文件</th><th>目录</th><th>负责人</th><th>创建时间</th><th>失效时间</th><th>链接</th></tr>
+          </thead>
+          <tbody id="shares-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="audit-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="audit-title">审计记录</h2>
+          <p>撤销后分享记录与审计记录均不会删除。</p>
+        </div>
+        <span class="count-badge muted" id="audit-count">0 条</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>时间</th><th>操作人</th><th>动作</th><th>影响范围</th><th>原因</th><th>批次</th></tr>
+          </thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>TeamShare · 撤销操作由服务端状态锁保护，并采用同目录原子替换落盘。</footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
