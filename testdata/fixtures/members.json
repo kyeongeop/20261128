@@ -1,0 +1,14 @@
+{
+  "members": [
+    {
+      "id": "u-alice",
+      "name": "Alice",
+      "token": "member-token-alice"
+    },
+    {
+      "id": "u-bob",
+      "name": "Bob",
+      "token": "member-token-bob"
+    }
+  ]
+}
