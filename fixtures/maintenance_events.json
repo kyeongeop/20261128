@@ -1,0 +1,12 @@
+[
+  {"id": 1,  "person_id": 1, "package_id": 1,      "repository_id": null, "touched_at": "2026-11-10T09:00:00Z"},
+  {"id": 2,  "person_id": 1, "package_id": 1,      "repository_id": null, "touched_at": "2026-09-02T09:00:00Z"},
+  {"id": 3,  "person_id": 3, "package_id": 1,      "repository_id": null, "touched_at": "2026-10-18T09:00:00Z"},
+  {"id": 4,  "person_id": 6, "package_id": 1,      "repository_id": null, "touched_at": "2025-12-01T09:00:00Z"},
+  {"id": 5,  "person_id": 1, "package_id": null,   "repository_id": 1,    "touched_at": "2026-08-20T09:00:00Z"},
+  {"id": 6,  "person_id": 3, "package_id": 2,      "repository_id": null, "touched_at": "2026-11-01T09:00:00Z"},
+  {"id": 7,  "person_id": 2, "package_id": 3,      "repository_id": null, "touched_at": "2026-11-05T09:00:00Z"},
+  {"id": 8,  "person_id": 4, "package_id": 3,      "repository_id": null, "touched_at": "2026-11-20T09:00:00Z"},
+  {"id": 9,  "person_id": 4, "package_id": null,   "repository_id": 2,    "touched_at": "2026-10-02T09:00:00Z"},
+  {"id": 10, "person_id": 5, "package_id": 4,      "repository_id": null, "touched_at": "2026-11-15T09:00:00Z"}
+]

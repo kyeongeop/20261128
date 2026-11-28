@@ -1,0 +1,5 @@
+[
+  {"id": 1, "name": "payments-core",    "owner_team_id": 1},
+  {"id": 2, "name": "platform-runtime", "owner_team_id": 2},
+  {"id": 3, "name": "infra-secrets",    "owner_team_id": 3}
+]

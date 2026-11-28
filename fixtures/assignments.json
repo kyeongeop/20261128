@@ -1,0 +1,11 @@
+[
+  {"vulnerability_external_key": "CVE-2026-1001", "assignee": "alice", "assigned_at": "2026-11-20T10:00:00Z", "source": "import"},
+  {"vulnerability_external_key": "CVE-2026-1001", "assignee": "carol", "assigned_at": "2026-11-21T10:00:00Z", "source": "import"},
+  {"vulnerability_external_key": "CVE-2026-1001", "assignee": "alice", "assigned_at": "2026-11-22T10:00:00Z", "source": "import"},
+  {"vulnerability_external_key": "CVE-2026-1002", "assignee": "carol", "assigned_at": "2026-11-22T11:00:00Z", "source": "import"},
+  {"vulnerability_external_key": "CVE-2026-1002", "assignee": "alice", "assigned_at": "2026-11-23T11:00:00Z", "source": "import"},
+  {"vulnerability_external_key": "CVE-2026-1002", "assignee": "carol", "assigned_at": "2026-11-24T11:00:00Z", "source": "import"},
+  {"vulnerability_external_key": "CVE-2026-2001", "assignee": "bob",   "assigned_at": "2026-11-19T10:00:00Z", "source": "import"},
+  {"vulnerability_external_key": "CVE-2026-2002", "assignee": "dave",  "assigned_at": "2026-11-23T10:00:00Z", "source": "import"},
+  {"vulnerability_external_key": "CVE-2026-3001", "assignee": "erin",  "assigned_at": "2026-11-25T10:00:00Z", "source": "import"}
+]

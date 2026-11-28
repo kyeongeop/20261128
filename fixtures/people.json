@@ -1,0 +1,8 @@
+[
+  {"id": 1, "username": "alice",   "display_name": "Alice Chen",   "team_id": 1, "active": true},
+  {"id": 2, "username": "bob",     "display_name": "Bob Garcia",    "team_id": 2, "active": true},
+  {"id": 3, "username": "carol",   "display_name": "Carol Singh",   "team_id": 1, "active": true},
+  {"id": 4, "username": "dave",    "display_name": "Dave Liu",      "team_id": 2, "active": true},
+  {"id": 5, "username": "erin",    "display_name": "Erin Park",     "team_id": 3, "active": true},
+  {"id": 6, "username": "frank",   "display_name": "Frank Mueller", "team_id": 1, "active": false}
+]

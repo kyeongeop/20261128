@@ -1,0 +1,6 @@
+[
+  {"id": 1, "name": "payments-sdk",   "repository_id": 1, "owner_team_id": 1},
+  {"id": 2, "name": "billing-lib",    "repository_id": 1, "owner_team_id": 1},
+  {"id": 3, "name": "runtime-utils",  "repository_id": 2, "owner_team_id": 2},
+  {"id": 4, "name": "secrets-vault",  "repository_id": 3, "owner_team_id": 3}
+]

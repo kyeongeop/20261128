@@ -1,0 +1,65 @@
+[
+  {
+    "external_key": "CVE-2026-1001",
+    "title": "Deserialization flaw in payments-sdk webhook parser",
+    "package_name": "payments-sdk",
+    "repository_name": "payments-core",
+    "dedup_key": "DUP-PAY-SDK-DESER",
+    "status": "open",
+    "updated_at": "2026-11-25T08:00:00Z"
+  },
+  {
+    "external_key": "CVE-2026-1002",
+    "title": "Same root cause: payments-sdk parser gadget chain",
+    "package_name": "payments-sdk",
+    "repository_name": "payments-core",
+    "dedup_key": "DUP-PAY-SDK-DESER",
+    "status": "open",
+    "updated_at": "2026-11-26T08:00:00Z"
+  },
+  {
+    "external_key": "CVE-2026-1003",
+    "title": "Duplicate ticket tracking the parser gadget chain",
+    "package_name": "payments-sdk",
+    "repository_name": "payments-core",
+    "dedup_key": "DUP-PAY-SDK-DESER",
+    "status": "open",
+    "updated_at": "2026-11-27T08:00:00Z"
+  },
+  {
+    "external_key": "CVE-2026-2001",
+    "title": "TOCTOU race in runtime-utils cache loader",
+    "package_name": "runtime-utils",
+    "repository_name": "platform-runtime",
+    "dedup_key": "DUP-RUNTIME-CACHE-RACE",
+    "status": "open",
+    "updated_at": "2026-11-24T08:00:00Z"
+  },
+  {
+    "external_key": "CVE-2026-2002",
+    "title": "runtime-utils race condition backport request",
+    "package_name": "runtime-utils",
+    "repository_name": "platform-runtime",
+    "dedup_key": "DUP-RUNTIME-CACHE-RACE",
+    "status": "open",
+    "updated_at": "2026-11-27T08:00:00Z"
+  },
+  {
+    "external_key": "CVE-2026-3001",
+    "title": "Weak KDF in secrets-vault key wrapping",
+    "package_name": "secrets-vault",
+    "repository_name": "infra-secrets",
+    "dedup_key": "DUP-VAULT-KDF",
+    "status": "open",
+    "updated_at": "2026-11-26T08:00:00Z"
+  },
+  {
+    "external_key": "CVE-2026-9001",
+    "title": "Newly reported issue in an unsupported legacy package",
+    "package_name": "unknown-legacy",
+    "repository_name": "payments-core",
+    "dedup_key": "DUP-UNKNOWN-LEGACY",
+    "status": "open",
+    "updated_at": "2026-11-27T10:00:00Z"
+  }
+]
