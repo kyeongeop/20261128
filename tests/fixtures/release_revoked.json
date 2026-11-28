@@ -1,0 +1,27 @@
+{
+  "release_id": "payments-2026.11-revoked",
+  "product_line": "payments/checkout",
+  "evaluation_time": 500,
+  "artifact_sha256": "99918cec889eb0695a4653d5db69f9a3aa566593ce62c030407fbdbe2833a000",
+  "signatures": [
+    {
+      "id": "sig-release",
+      "publisher": "acme/release",
+      "sha256": "99918cec889eb0695a4653d5db69f9a3aa566593ce62c030407fbdbe2833a000",
+      "issued_at": 200,
+      "expires_at": 800
+    },
+    {
+      "id": "sig-partner",
+      "publisher": "partner-release",
+      "sha256": "99918cec889eb0695a4653d5db69f9a3aa566593ce62c030407fbdbe2833a000",
+      "issued_at": 250,
+      "expires_at": 850,
+      "revocation": {
+        "status": "revoked",
+        "at": 450,
+        "reason": "publisher key compromised"
+      }
+    }
+  ]
+}

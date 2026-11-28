@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "policies": [
+    {
+      "id": "payments-baseline",
+      "description": "Two signatures covering engineering and partner release",
+      "enabled": true,
+      "product_lines": ["payments/*"],
+      "publishers": ["acme/*", "partner-release"],
+      "required_signatures": 2,
+      "distinct_publishers": true,
+      "required_publishers": ["acme/release", "partner-release"],
+      "valid_from": 100,
+      "valid_until": 900
+    },
+    {
+      "id": "payments-partner-extra",
+      "product_lines": ["payments/*"],
+      "publishers": ["partner-release", "security/*"],
+      "required_signatures": 1,
+      "required_publishers": ["partner-release"],
+      "valid_from": 100,
+      "valid_until": 900
+    },
+    {
+      "id": "mobile-app",
+      "product_lines": ["mobile/*"],
+      "publishers": ["mobile/*"],
+      "required_signatures": 1,
+      "valid_from": 100,
+      "valid_until": 900
+    }
+  ],
+  "revocations": [
+    {
+      "signature_id": "sig-removed",
+      "revoked_at": 450,
+      "reason": "key retired"
+    }
+  ]
+}
