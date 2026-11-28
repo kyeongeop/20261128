@@ -1,0 +1,14 @@
+[
+  {
+    "app_id": "mail-app",
+    "callback_url": "http://127.0.0.1:18081/session-events"
+  },
+  {
+    "app_id": "crm-app",
+    "callback_url": "http://127.0.0.1:18082/session-events"
+  },
+  {
+    "app_id": "legacy-app",
+    "callback_url": ""
+  }
+]
