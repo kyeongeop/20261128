@@ -1,0 +1,10 @@
+# Local runtime data: audit log and package blobs
+/data/
+
+# Built binary
+/pkgsrv
+*.tar
+
+# Editor/OS noise
+.DS_Store
+*.swp
