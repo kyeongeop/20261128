@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "host": "sso.example.com",
+      "mode": "exact",
+      "note": "corporate SSO portal"
+    },
+    {
+      "host": "apps.example.com",
+      "mode": "subdomain",
+      "note": "all internal app subdomains"
+    },
+    {
+      "host": "localhost",
+      "mode": "exact",
+      "note": "local development only"
+    }
+  ]
+}
