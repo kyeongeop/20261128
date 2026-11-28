@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "projects": [
+    {
+      "project": "services/gateway",
+      "targets": [
+        {
+          "name": "gateway-bin",
+          "kind": "bin",
+          "artifact": "fixtures/artifacts/gateway/gateway",
+          "link_command": "gcc -g -O0 fixtures/projects/gateway/src/main.c -o fixtures/artifacts/gateway/gateway",
+          "sources": [
+            {
+              "path": "fixtures/projects/gateway/src/main.c",
+              "kind": "c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "services/billing",
+      "targets": [
+        {
+          "name": "payment-bin",
+          "kind": "bin",
+          "artifact": "fixtures/artifacts/billing/payment",
+          "link_command": "gcc -g -O0 fixtures/projects/billing/src/payment.c -o fixtures/artifacts/billing/payment",
+          "sources": [
+            {
+              "path": "fixtures/projects/billing/src/payment.c",
+              "kind": "c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "services/legacy",
+      "targets": [
+        {
+          "name": "legacy-payment-bin",
+          "kind": "bin",
+          "artifact": "fixtures/artifacts/legacy/payment",
+          "link_command": "gcc -g -O0 fixtures/projects/legacy/src/legacy.c -o fixtures/artifacts/legacy/payment",
+          "sources": [
+            {
+              "path": "fixtures/projects/legacy/src/legacy.c",
+              "kind": "c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "services/agent",
+      "targets": [
+        {
+          "name": "agent-bin",
+          "kind": "bin",
+          "artifact": "fixtures/artifacts/agent/agent",
+          "link_command": "gcc -g -O0 fixtures/projects/agent/src/agent.c -o fixtures/artifacts/agent/agent",
+          "sources": [
+            {
+              "path": "fixtures/projects/agent/src/agent.c",
+              "kind": "c"
+            }
+          ]
+        },
+        {
+          "name": "agent-slim-bin",
+          "kind": "bin",
+          "artifact": "fixtures/artifacts/agent/agent",
+          "link_command": "gcc -s -O2 fixtures/projects/agent/src/agent.c -o fixtures/artifacts/agent/agent",
+          "sources": [
+            {
+              "path": "fixtures/projects/agent/src/agent.c",
+              "kind": "c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tools/report",
+      "targets": [
+        {
+          "name": "report-bin",
+          "kind": "bin",
+          "artifact": "fixtures/artifacts/report/report",
+          "link_command": "gcc -g -O0 fixtures/projects/report/src/report.c -o fixtures/artifacts/report/report",
+          "sources": [
+            {
+              "path": "fixtures/projects/report/src/report.c",
+              "kind": "c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

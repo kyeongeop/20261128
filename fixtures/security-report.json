@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "scanner": "in-repo-fixture-scanner",
+  "issues": [
+    {
+      "id": "SEC-1001",
+      "severity": "high",
+      "rule": "CWE-798-hardcoded-credentials",
+      "artifact": "gateway",
+      "detail": "hardcoded API token found in gateway binary"
+    },
+    {
+      "id": "SEC-1002",
+      "severity": "critical",
+      "rule": "CWE-787-out-of-bounds-write",
+      "artifact": "payment",
+      "sha256": "c5c4686e0a167f92a1fbbdd2ffb4b1294c161f32294bc101a6cbac9345730d3d",
+      "detail": "out-of-bounds write in payment charge path"
+    },
+    {
+      "id": "SEC-1003",
+      "severity": "medium",
+      "rule": "CWE-327-broken-crypto",
+      "artifact": "payment",
+      "build_id": "969010e560736c81a3f2902451a847711bcc6e99",
+      "detail": "legacy payment uses a deprecated hash algorithm"
+    },
+    {
+      "id": "SEC-1004",
+      "severity": "low",
+      "rule": "CWE-1104-unmaintained-dependency",
+      "artifact": "payment",
+      "detail": "scanner without hash context cannot distinguish colliding payment targets"
+    },
+    {
+      "id": "SEC-1005",
+      "severity": "high",
+      "rule": "CWE-918-ssrf",
+      "artifact": "agent",
+      "detail": "agent binary produced by two targets sharing one output path"
+    },
+    {
+      "id": "SEC-1006",
+      "severity": "medium",
+      "rule": "CWE-200-info-exposure",
+      "artifact": "report",
+      "detail": "report binary missing from the release artifact set"
+    }
+  ]
+}
