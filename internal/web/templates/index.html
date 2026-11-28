@@ -1,0 +1,128 @@
+{{define "treeNode"}}
+<li class="tree-item">
+  <a class="tree-link" href="/nodes/{{.ID}}/permissions">
+    <span class="node-icon {{if eq .Type "folder"}}folder{{else}}file{{end}}">
+      {{if eq .Type "folder"}}▾{{else}}·{{end}}
+    </span>
+    <span class="node-name">{{.Name}}</span>
+    <span class="pill pill-gray">{{if eq .Type "folder"}}目录{{else}}文件{{end}}</span>
+  </a>
+  {{if .Children}}
+  <ul>
+    {{range .Children}}{{template "treeNode" .}}{{end}}
+  </ul>
+  {{end}}
+</li>
+{{end}}
+{{define "index.html"}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · 共享文件夹</title>
+  {{template "style" .}}
+  <style>
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 22px;
+      padding: 24px;
+      margin-bottom: 18px;
+      border: 1px solid #ccd9e6;
+      border-radius: 16px;
+      background: linear-gradient(120deg, #fff, #edf5fb);
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { max-width: 640px; }
+    .hero p { max-width: 650px; margin-top: 10px; color: var(--muted); }
+    .metric-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .metric { min-width: 105px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .metric strong { display: block; font-size: 20px; }
+    .metric span { color: var(--muted); font-size: 11px; }
+    .tree { padding: 8px 10px 12px; }
+    .tree ul { margin: 0; padding-left: 22px; list-style: none; border-left: 1px dashed #ccd6e1; }
+    .tree > ul { padding-left: 0; border-left: 0; }
+    .tree li { margin: 2px 0; }
+    .tree-link { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px; color: var(--ink); }
+    .tree-link:hover { background: #f1f6fb; text-decoration: none; }
+    .node-icon { display: inline-grid; width: 20px; height: 20px; place-items: center; border-radius: 5px; font-size: 14px; }
+    .node-icon.folder { background: #eaf3ff; color: #1267b3; }
+    .node-icon.file { background: #f2f4f7; color: #667085; }
+    .node-name { font-weight: 610; }
+    .tree-link .pill { margin-left: auto; }
+    .user-row { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid #edf0f4; }
+    .user-row:last-child { border-bottom: 0; }
+    .avatar { display: grid; flex: 0 0 34px; height: 34px; place-items: center; border-radius: 10px; background: #eaf3ff; color: #154c7d; font-weight: 750; }
+    .user-main { min-width: 0; }
+    .user-name { font-weight: 650; }
+    .user-id { overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .note { padding: 13px 15px; border-radius: 11px; background: #f8fafc; color: var(--muted); font-size: 12px; }
+    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">⌂</span><span>共享文件夹</span></a>
+    <span class="topbar-note">目录继承 · 单文件覆盖 · 移动后即时重算</span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Team workspace</p>
+        <h1>权限跟着目录走，不再跟着旧路径走。</h1>
+        <p>子目录和文件只保存自己的显式覆盖；其余权限实时沿祖先链解析。移动节点后，旧目录的访问权不会被带过去。</p>
+        <div class="metric-row">
+          <div class="metric"><strong>{{len .Users}}</strong><span>团队成员</span></div>
+          <div class="metric"><strong>4</strong><span>权限级别</span></div>
+          <div class="metric"><strong>Live</strong><span>按祖先链解析</span></div>
+        </div>
+      </div>
+      <div class="note">
+        <strong>同名用户不会串权</strong><br>
+        所有显式规则以不可变的用户 ID 存储。点击任意目录或文件，可查看每一项有效权限的“来源层级”和来源路径。
+      </div>
+    </section>
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Hierarchy</p>
+            <h2>共享目录树</h2>
+          </div>
+          <span class="pill pill-blue">可无限嵌套</span>
+        </div>
+        <div class="tree">
+          {{if .Tree}}
+          <ul>{{template "treeNode" .Tree}}</ul>
+          {{else}}
+          <div class="empty">目录树为空</div>
+          {{end}}
+        </div>
+      </section>
+      <aside class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">People</p>
+            <h2>团队成员</h2>
+          </div>
+          <span class="pill pill-gray">{{len .Users}} 人</span>
+        </div>
+        <div class="card-body">
+          {{range .Users}}
+          <div class="user-row">
+            <div class="avatar">{{if .DisplayName}}{{printf "%.1s" .DisplayName}}{{else}}?{{end}}</div>
+            <div class="user-main">
+              <div class="user-name">{{.DisplayName}} <span class="muted">@{{.Username}}</span></div>
+              <div class="user-id mono">{{.ID}}</div>
+            </div>
+          </div>
+          {{end}}
+          <p class="small muted" style="margin-top:12px">显示名可重复，权限键始终使用上方用户 ID。</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,302 @@
+{{define "permissions.html"}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · 共享文件夹</title>
+  {{template "style" .}}
+  <style>
+    .breadcrumb-card { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; padding: 10px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .node-path { font-size: 13px; font-weight: 620; }
+    .source-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .source-box { padding: 16px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfe; }
+    .source-box h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .source-box p { color: var(--muted); font-size: 12px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 10px 14px; border-bottom: 1px solid var(--line); background: #f8fafc; color: #475467; font-size: 11px; font-weight: 720; letter-spacing: .04em; text-align: left; text-transform: uppercase; }
+    td { padding: 12px 14px; border-bottom: 1px solid #edf0f4; vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    .person { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+    .person .avatar { flex-basis: 31px; height: 31px; font-size: 12px; }
+    .person-name { font-weight: 650; }
+    .person-meta { color: var(--muted); font-size: 11px; }
+    .source { min-width: 245px; }
+    .source-line { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 3px; }
+    .source-path { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+    .level-chip { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 5px; background: #eef2f6; color: #475467; font-size: 10px; font-weight: 740; white-space: nowrap; }
+    .override-row .level-chip { background: #fff0d5; color: #8a5200; }
+    .edit-select { min-width: 168px; }
+    .edit-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .chain { display: grid; gap: 0; }
+    .chain-item { position: relative; display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding-bottom: 17px; }
+    .chain-item:last-child { padding-bottom: 0; }
+    .chain-item:not(:last-child)::before { position: absolute; top: 24px; bottom: 0; left: 12px; width: 1px; background: #cbd7e4; content: ""; }
+    .chain-dot { z-index: 1; display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #bfd1e2; border-radius: 50%; background: #fff; color: #205581; font-size: 10px; font-weight: 750; }
+    .chain-body { padding-top: 2px; }
+    .chain-path { font-weight: 650; overflow-wrap: anywhere; }
+    .grant-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+    .grant-chip { display: inline-flex; gap: 5px; align-items: center; padding: 2px 7px; border-radius: 5px; background: #f2f4f7; color: #475467; font-size: 10px; }
+    .move-grid { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 9px; }
+    .move-grid select { width: 100%; }
+    .api-note { margin-top: 12px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+    @media (max-width: 760px) {
+      .source-layout { grid-template-columns: 1fr; }
+      .move-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">⌂</span><span>共享文件夹</span></a>
+    <span class="topbar-note">ACL source tracking enabled</span>
+  </header>
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <div class="breadcrumb">
+          <a href="/">共享空间</a><span>/</span>
+          <span class="node-path">{{.Permissions.Node.Path}}</span>
+        </div>
+        <h1>{{.Permissions.Node.Name}}</h1>
+        <p class="subtitle">
+          <span class="pill {{if eq .Permissions.Node.Type "folder"}}pill-blue{{else}}pill-gray{{end}}">
+            {{if eq .Permissions.Node.Type "folder"}}目录 · 规则向下继承{{else}}文件 · 仅本文件覆盖{{end}}
+          </span>
+          <span class="muted small">位于第 {{.Permissions.Node.Level}} 级</span>
+        </p>
+      </div>
+      <a class="button" href="/">返回目录树</a>
+    </div>
+
+    {{if .Notice}}<div class="alert alert-success">{{.Notice}}</div>{{end}}
+    {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+
+    <div class="stack">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Effective access</p>
+            <h2>当前有效权限</h2>
+          </div>
+          <span class="pill pill-green"><span class="dot"></span>{{len .Permissions.Effective}} 项生效</span>
+        </div>
+        {{if .Permissions.Effective}}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>成员</th><th>有效角色</th><th>权限来源</th></tr>
+            </thead>
+            <tbody>
+              {{range .Permissions.Effective}}
+              <tr class="{{if eq .Source.Kind "override"}}override-row{{end}}">
+                <td>
+                  <div class="person">
+                    <div class="avatar">{{printf "%.1s" .User.DisplayName}}</div>
+                    <div>
+                      <div class="person-name">{{.User.DisplayName}} <span class="muted">@{{.User.Username}}</span></div>
+                      <div class="person-meta mono">{{.User.ID}}</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="pill {{if eq .Role "manager"}}pill-blue{{else if eq .Role "editor"}}pill-green{{else}}pill-gray{{end}}">{{roleLabel .Role}}</span></td>
+                <td>
+                  <div class="source">
+                    <div class="source-line">
+                      {{if eq .Source.Kind "override"}}
+                      <span class="pill pill-amber">当前{{if eq $.Permissions.Node.Type "file"}}文件{{else}}目录{{end}}覆盖</span>
+                      {{else}}
+                      <span class="pill pill-blue">继承</span>
+                      {{end}}
+                      <span class="level-chip">第 {{.Source.Level}} 级</span>
+                    </div>
+                    <div class="source-path">{{sourceLabel .Source}}：{{.Source.Path}}</div>
+                  </div>
+                </td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+        {{else}}
+        <div class="empty">当前路径没有生效权限。可在下方添加显式覆盖，或从上级目录继承。</div>
+        {{end}}
+      </section>
+
+      {{if .Permissions.Denied}}
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Blocked</p>
+            <h2>被显式阻断的成员</h2>
+          </div>
+          <span class="pill pill-red">{{len .Permissions.Denied}} 项阻断</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>成员</th><th>结果</th><th>阻断来源</th></tr></thead>
+            <tbody>
+              {{range .Permissions.Denied}}
+              <tr>
+                <td>
+                  <div class="person">
+                    <div class="avatar">{{printf "%.1s" .User.DisplayName}}</div>
+                    <div>
+                      <div class="person-name">{{.User.DisplayName}} <span class="muted">@{{.User.Username}}</span></div>
+                      <div class="person-meta mono">{{.User.ID}}</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="pill pill-red">{{roleLabel .Role}}</span></td>
+                <td>
+                  <div class="source">
+                    <div class="source-line">
+                      <span class="pill pill-amber">{{if eq .Source.Kind "override"}}当前节点覆盖{{else}}继承阻断{{end}}</span>
+                      <span class="level-chip">第 {{.Source.Level}} 级</span>
+                    </div>
+                    <div class="source-path">{{.Source.Path}}</div>
+                  </div>
+                </td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {{end}}
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Explicit rules</p>
+            <h2>在此节点设置覆盖</h2>
+          </div>
+          <span class="pill pill-amber">最近规则优先</span>
+        </div>
+        <div class="card-body">
+          <div class="source-layout" style="margin-bottom:16px">
+            <div class="source-box">
+              <h3><span class="pill pill-blue">目录</span>向下继承</h3>
+              <p>目录上的规则会被所有子孙目录和文件继承，直到更深层出现同用户的显式规则。</p>
+            </div>
+            <div class="source-box">
+              <h3><span class="pill pill-amber">文件</span>只覆盖自身</h3>
+              <p>文件上的规则只影响当前文件；移除后立即回退到最近的祖先目录规则。</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>成员（以 ID 区分）</th><th>当前有效</th><th>此节点显式规则</th></tr></thead>
+              <tbody>
+                {{range .Users}}
+                {{$user := .}}
+                <tr>
+                  <td>
+                    <div class="person">
+                      <div class="avatar">{{printf "%.1s" .DisplayName}}</div>
+                      <div>
+                        <div class="person-name">{{.DisplayName}} <span class="muted">@{{.Username}}</span></div>
+                        <div class="person-meta mono">{{.ID}}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    {{with index $.EffectiveByUser .ID}}
+                    <span class="pill {{if eq .Role "manager"}}pill-blue{{else if eq .Role "editor"}}pill-green{{else}}pill-gray{{end}}">{{roleLabel .Role}}</span>
+                    <div class="person-meta">{{sourceLabel .Source}} · {{.Source.Path}}</div>
+                    {{else}}
+                    {{with index $.DeniedByUser .ID}}
+                    <span class="pill pill-red">{{roleLabel .Role}}</span>
+                    <div class="person-meta">{{.Source.Path}} · 第 {{.Source.Level}} 级</div>
+                    {{else}}
+                    <span class="pill pill-gray">无权限</span>
+                    {{end}}
+                    {{end}}
+                  </td>
+                  <td>
+                    <form class="edit-row" method="post" action="/nodes/{{$.Permissions.Node.ID}}/permissions">
+                      <input type="hidden" name="user_id" value="{{.ID}}">
+                      <select class="edit-select" name="role" aria-label="{{.DisplayName}} 的显式权限">
+                        <option value="inherit" {{if not (index $.ExplicitByUser .ID)}}selected{{end}}>从上级继承（无覆盖）</option>
+                        {{range roleOptions}}
+                        <option value="{{.}}" {{if eq (index $.ExplicitByUser $user.ID) .}}selected{{end}}>{{roleLabel .}}</option>
+                        {{end}}
+                      </select>
+                      <button class="button button-primary button-small" type="submit">保存</button>
+                    </form>
+                  </td>
+                </tr>
+                {{end}}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Resolution chain</p>
+              <h2>继承链与来源层级</h2>
+            </div>
+            <span class="pill pill-gray">根 → 当前</span>
+          </div>
+          <div class="card-body">
+            <div class="chain">
+              {{range .Permissions.Chain}}
+              <div class="chain-item">
+                <div class="chain-dot">{{.Node.Level}}</div>
+                <div class="chain-body">
+                  <div class="chain-path">{{.Node.Path}} {{if eq .Node.ID $.Permissions.Node.ID}}<span class="pill pill-amber">当前节点</span>{{end}}</div>
+                  {{if .Grants}}
+                  <div class="grant-list">
+                    {{range .Grants}}
+                    {{$user := index $.UserByID .UserID}}
+                    <span class="grant-chip">{{$user.DisplayName}} · {{roleLabel .Role}}</span>
+                    {{end}}
+                  </div>
+                  {{else}}
+                  <div class="person-meta">本级无显式规则，继续向上解析</div>
+                  {{end}}
+                </div>
+              </div>
+              {{end}}
+            </div>
+          </div>
+        </section>
+
+        <aside class="stack">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">Move</p>
+                <h2>移动并重算</h2>
+              </div>
+            </div>
+            <div class="card-body">
+              <form class="move-grid" method="post" action="/nodes/{{.Permissions.Node.ID}}/move">
+                <select name="parent_id" aria-label="移动目标目录" required>
+                  <option value="">选择新的上级目录</option>
+                  {{range .MoveTargets}}<option value="{{.ID}}">{{.Path}}（第 {{.Level}} 级）</option>{{end}}
+                </select>
+                <button class="button" type="submit">移动</button>
+              </form>
+              <p class="small muted" style="margin-top:10px">移动后立即按新祖先链解析。旧目录的继承权限不会残留；当前节点的显式覆盖会随节点保留。</p>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-body">
+              <h3>API 来源数据</h3>
+              <p class="small muted" style="margin-top:5px">每项有效权限都带 <code>source.kind</code>、<code>source.level</code>、<code>source.path</code> 和 <code>source.node_id</code>。</p>
+              <div class="api-note mono">GET /api/nodes/{{.Permissions.Node.ID}}/permissions</div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+{{end}}
