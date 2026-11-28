@@ -1,0 +1,60 @@
+{
+  "schema": "tls-policy-matrix/v1",
+  "domains": {
+    "rsa.example.test": {
+      "min_version": "TLS1.2",
+      "max_version": "TLS1.2",
+      "allowed_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ],
+      "certificate_types": ["rsa"]
+    },
+    "ecdsa.example.test": {
+      "min_version": "TLS1.2",
+      "max_version": "TLS1.3",
+      "allowed_cipher_suites": [
+        "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+        "TLS_AES_128_GCM_SHA256",
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "certificate_types": ["ecdsa"]
+    },
+    "dual.example.test": {
+      "min_version": "TLS1.2",
+      "max_version": "TLS1.2",
+      "allowed_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+      ],
+      "certificate_types": ["rsa", "ecdsa"]
+    },
+    "tls13.example.test": {
+      "min_version": "TLS1.3",
+      "max_version": "TLS1.3",
+      "allowed_cipher_suites": [
+        "TLS_AES_128_GCM_SHA256",
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "certificate_types": ["ecdsa"]
+    },
+    "expired.example.test": {
+      "min_version": "TLS1.2",
+      "max_version": "TLS1.2",
+      "allowed_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+      ],
+      "certificate_types": ["rsa"]
+    },
+    "wronghost.example.test": {
+      "min_version": "TLS1.2",
+      "max_version": "TLS1.2",
+      "allowed_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+      ],
+      "certificate_types": ["rsa"]
+    }
+  }
+}

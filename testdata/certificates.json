@@ -1,0 +1,46 @@
+{
+  "certificates": [
+    {
+      "domain": "rsa.example.test",
+      "type": "rsa",
+      "cert_file": "certs/rsa.crt",
+      "key_file": "certs/rsa.key"
+    },
+    {
+      "domain": "ecdsa.example.test",
+      "type": "ecdsa",
+      "cert_file": "certs/ecdsa.crt",
+      "key_file": "certs/ecdsa.key"
+    },
+    {
+      "domain": "dual.example.test",
+      "type": "rsa",
+      "cert_file": "certs/dual-rsa.crt",
+      "key_file": "certs/dual-rsa.key"
+    },
+    {
+      "domain": "dual.example.test",
+      "type": "ecdsa",
+      "cert_file": "certs/dual-ecdsa.crt",
+      "key_file": "certs/dual-ecdsa.key"
+    },
+    {
+      "domain": "tls13.example.test",
+      "type": "ecdsa",
+      "cert_file": "certs/tls13.crt",
+      "key_file": "certs/tls13.key"
+    },
+    {
+      "domain": "expired.example.test",
+      "type": "rsa",
+      "cert_file": "certs/expired.crt",
+      "key_file": "certs/expired.key"
+    },
+    {
+      "domain": "wronghost.example.test",
+      "type": "rsa",
+      "cert_file": "certs/wronghost.crt",
+      "key_file": "certs/wronghost.key"
+    }
+  ]
+}
