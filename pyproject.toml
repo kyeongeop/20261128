@@ -1,0 +1,15 @@
+[project]
+name = "incident-timeline-redaction"
+version = "0.1.0"
+description = "事故时间线应用：导出前字段级/正则/上下文例外脱敏"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.54.0",
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

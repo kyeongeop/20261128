@@ -1,0 +1,76 @@
+[
+  {
+    "id": "rule-field-api-key",
+    "name": "字段级：API 密钥整体脱敏",
+    "rule_type": "field",
+    "pattern": "**.api_key",
+    "replacement_label": "TOKEN",
+    "enabled": true,
+    "priority": 10,
+    "exceptions": []
+  },
+  {
+    "id": "rule-regex-email",
+    "name": "正则：内部邮箱地址",
+    "rule_type": "regex",
+    "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+    "replacement_label": "EMAIL",
+    "enabled": true,
+    "priority": 20,
+    "exceptions": [
+      {
+        "path_glob": "events.*.external_contacts.*",
+        "equals": null,
+        "value_regex": ".*@ext\\.example\\.com",
+        "reason": "外部分析员联系人邮箱保留，供后续沟通"
+      }
+    ]
+  },
+  {
+    "id": "rule-regex-hostname",
+    "name": "正则：内部主机名",
+    "rule_type": "regex",
+    "pattern": "[A-Za-z0-9][A-Za-z0-9.-]*\\.(internal|corp|local|intra)(?![A-Za-z0-9])",
+    "replacement_label": "HOST",
+    "enabled": true,
+    "priority": 30,
+    "exceptions": [
+      {
+        "path_glob": "events.*.public_reference",
+        "equals": null,
+        "value_regex": ".*[A-Za-z0-9][A-Za-z0-9.-]*\\.(internal|corp|local|intra)(?![A-Za-z0-9]).*",
+        "reason": "公开公告中引用的主机名已经对外披露"
+      }
+    ]
+  },
+  {
+    "id": "rule-regex-bearer-token",
+    "name": "正则：Bearer 令牌",
+    "rule_type": "regex",
+    "pattern": "(?i)bearer\\s+[A-Za-z0-9._~+/-]{16,}={0,2}",
+    "replacement_label": "TOKEN",
+    "enabled": true,
+    "priority": 40,
+    "exceptions": []
+  },
+  {
+    "id": "rule-regex-secret-prefix",
+    "name": "正则：敏感前缀密钥（ak_live/sk_live/token= 等）",
+    "rule_type": "regex",
+    "pattern": "(?i)(?:ak|sk)[-_](?:live|test)[-_][A-Za-z0-9]{16,}|token=[A-Za-z0-9._-]{12,}",
+    "replacement_label": "TOKEN",
+    "enabled": true,
+    "priority": 45,
+    "exceptions": []
+  },
+  {
+    "id": "rule-regex-generic-token",
+    "name": "正则：通用令牌形态（长十六进制/JWT）",
+    "rule_type": "regex",
+    "pattern": "(?<![A-Za-z0-9])(?:[A-Fa-f0-9]{32,}|eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)(?![A-Za-z0-9])",
+    "replacement_label": "TOKEN",
+    "enabled": true,
+    "priority": 50,
+    "exceptions": []
+  }
+]
