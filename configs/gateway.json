@@ -1,0 +1,30 @@
+{
+  "listen": ":8443",
+  "baseDir": ".",
+  "certRoots": [
+    "certs/sites-a",
+    "certs/sites-b"
+  ],
+  "hosts": [
+    {
+      "domain": "www.localtls.dev",
+      "certFile": "certs/sites-a/www.localtls.dev.crt",
+      "keyFile": "certs/sites-a/www.localtls.dev.key"
+    },
+    {
+      "domain": "api.localtls.dev",
+      "certFile": "certs/sites-a/api.localtls.dev.crt",
+      "keyFile": "certs/sites-a/api.localtls.dev.key"
+    },
+    {
+      "domain": "expired.localtls.dev",
+      "certFile": "certs/sites-b/expired.localtls.dev.crt",
+      "keyFile": "certs/sites-b/expired.localtls.dev.key"
+    },
+    {
+      "domain": "brokenchain.localtls.dev",
+      "certFile": "certs/sites-b/brokenchain.localtls.dev.crt",
+      "keyFile": "certs/sites-b/brokenchain.localtls.dev.key"
+    }
+  ]
+}
