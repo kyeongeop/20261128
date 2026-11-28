@@ -1,0 +1,5 @@
+{
+  "maintainer-token-alice": {"user": "alice", "role": "maintainer"},
+  "maintainer-token-bob":   {"user": "bob", "role": "maintainer"},
+  "admin-token-carol":      {"user": "carol", "role": "admin"}
+}

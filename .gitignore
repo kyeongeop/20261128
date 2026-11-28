@@ -1,0 +1,7 @@
+# Runtime data and local token files
+/data/
+/config/tokens.json
+*.tmp
+
+# Build output
+/pkgrepo
