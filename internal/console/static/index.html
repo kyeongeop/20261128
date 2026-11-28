@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>设备信任状态 · 企业身份管理控制台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">ID</span>
+        <div>
+          <strong>Identity</strong>
+          <span>企业身份管理</span>
+        </div>
+      </div>
+      <nav aria-label="主导航">
+        <a href="#">概览</a>
+        <a href="#">用户</a>
+        <a href="#" class="active" aria-current="page">设备信任</a>
+        <a href="#">访问策略</a>
+        <a href="#">审计日志</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="dot"></span>
+        本地文件存储
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">身份与访问管理</p>
+          <h1>设备信任状态</h1>
+        </div>
+        <div class="account" id="account">
+          <span class="avatar" id="avatar" aria-hidden="true">--</span>
+          <div>
+            <strong id="account-name">加载中…</strong>
+            <span id="account-email">正在读取账户</span>
+          </div>
+          <span class="pill muted" id="mfa-status">MFA 检测中</span>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <h2>已登记设备</h2>
+          <p>核对每台设备的证书、最近验证时间和风险标记。失去控制的设备可立即撤销。</p>
+        </div>
+        <button class="primary" id="open-register" type="button">登记新设备</button>
+      </section>
+
+      <section class="stats" aria-label="设备统计">
+        <article><span>全部设备</span><strong id="stat-total">0</strong></article>
+        <article><span>受信任</span><strong class="good" id="stat-trusted">0</strong></article>
+        <article><span>需关注</span><strong class="warn" id="stat-attention">0</strong></article>
+        <article><span>高风险</span><strong class="bad" id="stat-risk">0</strong></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>设备清单</h2>
+            <p id="device-caption">正在加载设备…</p>
+          </div>
+          <label class="filter">
+            <span class="sr-only">筛选设备</span>
+            <select id="device-filter">
+              <option value="all">全部状态</option>
+              <option value="active">仅活动设备</option>
+              <option value="risk">仅高风险</option>
+              <option value="revoked">仅已撤销</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>设备</th>
+                <th>最后验证</th>
+                <th>证书状态</th>
+                <th>风险标记</th>
+                <th>信任状态</th>
+                <th><span class="sr-only">操作</span></th>
+              </tr>
+            </thead>
+            <tbody id="device-rows"></tbody>
+          </table>
+          <div class="empty" id="empty-state" hidden>
+            <strong>没有符合条件的设备</strong>
+            <span>调整筛选条件，或登记一台新设备。</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="register-dialog">
+    <form id="register-form">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">新登记</p>
+          <h2>登记设备</h2>
+        </div>
+        <button class="icon-button" type="button" data-close="register-dialog" aria-label="关闭">×</button>
+      </div>
+      <label>设备名称
+        <input name="name" required maxlength="120" placeholder="例如：研发笔记本">
+      </label>
+      <label>平台
+        <input name="platform" maxlength="80" placeholder="例如：macOS 15.2">
+      </label>
+      <label>设备证书（PEM，可选）
+        <textarea name="certificate_pem" rows="5" placeholder="-----BEGIN CERTIFICATE-----"></textarea>
+      </label>
+      <label>风险标记（逗号分隔，可选）
+        <input name="risk_flags" placeholder="例如：os_outdated, rooted">
+      </label>
+      <p class="form-error" id="register-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" data-close="register-dialog">取消</button>
+        <button type="submit" class="primary">登记设备</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="revoke-dialog">
+    <form id="revoke-form">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow danger">安全操作</p>
+          <h2>撤销设备</h2>
+        </div>
+        <button class="icon-button" type="button" data-close="revoke-dialog" aria-label="关闭">×</button>
+      </div>
+      <p class="dialog-copy">将撤销 <strong id="revoke-device-name"></strong>。该设备的全部会话和推送凭据会立即失效，且设备无法再通过验证。</p>
+      <label>原因（可选）
+        <input name="reason" maxlength="300" placeholder="例如：设备丢失">
+      </label>
+      <p class="form-error" id="revoke-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" data-close="revoke-dialog">取消</button>
+        <button type="submit" class="danger-button">确认撤销</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
