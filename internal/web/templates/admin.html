@@ -1,0 +1,31 @@
+{{define "title"}}Administration{{end}}
+{{define "content"}}
+{{if .Notice}}<p class="notice">{{.Notice}}</p>{{end}}
+<div class="card">
+  <h2>Directory</h2>
+  <p class="muted">Administrators see metadata only. Triggering regeneration revokes the user's previous codes; the plaintext download stays exclusive to the account owner.</p>
+  <table>
+    <thead>
+      <tr><th>User</th><th>Role</th><th>Active batch generated (UTC)</th><th>Remaining</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+    {{range .Users}}
+      <tr>
+        <td>{{.DisplayName}} (<code>{{.Username}}</code>)</td>
+        <td>{{if .Admin}}admin{{else}}user{{end}}</td>
+        <td>{{if .ActiveBatch}}{{.ActiveBatch.CreatedAt.Format "2006-01-02 15:04:05"}}{{else}}<span class="muted">none</span>{{end}}</td>
+        <td>{{if .ActiveBatch}}{{.ActiveBatch.Remaining}} / {{.ActiveBatch.Total}}{{else}}&ndash;{{end}}</td>
+        <td>
+          <form class="inline" method="post" action="/admin/users/{{.Username}}/rotate">
+            <button class="button danger" type="submit"
+              onclick="return confirm('Regenerate recovery codes for {{.Username}}? All previous codes will be revoked.')">
+              Regenerate
+            </button>
+          </form>
+        </td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

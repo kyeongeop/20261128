@@ -1,0 +1,16 @@
+{{define "title"}}Recover account{{end}}
+{{define "content"}}
+<div class="card">
+  <h2>Use a recovery code</h2>
+  {{if .Error}}<p class="error">Recovery code rejected: it is invalid, already used, or revoked.</p>{{end}}
+  {{if eq .Status "ok"}}<p class="notice">Recovery code accepted. It can never be used again.</p>{{end}}
+  <form method="post" action="/redeem">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required>
+    <label for="code">Recovery code</label>
+    <input id="code" name="code" placeholder="ABCD-EFGH-JKLM-NPQR" autocomplete="one-time-code" required>
+    <p><button class="button" type="submit">Verify code</button></p>
+  </form>
+  <p class="muted">Each code is single-use. A code that has been consumed or revoked by regeneration is always rejected.</p>
+</div>
+{{end}}

@@ -1,0 +1,32 @@
+{{define "title"}}My recovery codes{{end}}
+{{define "content"}}
+{{if .Notice}}<p class="notice">{{.Notice}}</p>{{end}}
+<div class="card">
+  <h2>Recovery-code batches</h2>
+  <p class="muted">Codes are shown only as a downloadable file. Each code works once; regenerating revokes every previous code.</p>
+  {{if not .Batches}}
+    <p>You have no recovery codes yet. Generate a batch to get started.</p>
+  {{else}}
+  <table>
+    <thead><tr><th>Batch</th><th>Generated (UTC)</th><th>State</th><th>Remaining</th><th></th></tr></thead>
+    <tbody>
+    {{range .Batches}}
+      <tr>
+        <td><code>{{.BatchID}}</code></td>
+        <td>{{.CreatedAt.Format "2006-01-02 15:04:05"}}</td>
+        <td>{{if .Active}}active{{else}}revoked {{if .RevokedAt}}({{.RevokedAt.Format "2006-01-02 15:04"}}){{end}}{{end}}</td>
+        <td>{{.Remaining}} / {{.Total}}</td>
+        <td>{{if .Active}}<a href="/recovery/download">Download page</a>{{end}}</td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{end}}
+  <form method="post" action="/recovery/rotate">
+    <button class="button danger" type="submit"
+      onclick="return confirm('Regenerate? All existing recovery codes will be revoked immediately.')">
+      Regenerate recovery codes
+    </button>
+  </form>
+</div>
+{{end}}

@@ -1,0 +1,24 @@
+{{define "title"}}Download recovery codes{{end}}
+{{define "content"}}
+<div class="card">
+  <h2>Download recovery codes</h2>
+  {{if .Empty}}
+    <p>No active recovery-code batch exists. Return to the console and generate one.</p>
+    <p><a class="button" href="/console">Back to console</a></p>
+  {{else}}
+    <dl>
+      <dt><strong>Generated at (UTC)</strong></dt>
+      <dd>{{.View.CreatedAt.Format "2006-01-02 15:04:05"}}</dd>
+      <dt><strong>Remaining unused codes</strong></dt>
+      <dd>{{.View.Remaining}} of {{.View.Total}}</dd>
+      <dt><strong>Batch</strong></dt>
+      <dd><code>{{.View.BatchID}}</code></dd>
+    </dl>
+    <p class="muted">Plaintext codes are delivered only via the file download below. They are never rendered on a web page and cannot be viewed by administrators.</p>
+    <p>
+      <a class="button" href="/recovery/download/file">Download recovery-codes.txt</a>
+      <a class="button" href="/console">Back to console</a>
+    </p>
+  {{end}}
+</div>
+{{end}}

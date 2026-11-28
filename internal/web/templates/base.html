@@ -1,0 +1,38 @@
+{{define "base.html"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{block "title" .}}Recovery Console{{end}}</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.3rem; margin: 0; }
+    nav a, .button { display: inline-block; padding: .45rem .8rem; border: 1px solid ButtonBorder; border-radius: 6px; background: ButtonFace; color: ButtonText; text-decoration: none; font-size: .9rem; cursor: pointer; }
+    .danger { border-color: #b42318; color: #b42318; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid rgba(128,128,128,.35); font-size: .92rem; }
+    form.inline { display: inline; }
+    .card { border: 1px solid rgba(128,128,128,.4); border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .error { color: #b42318; }
+    .notice { color: #067647; }
+    .muted { color: gray; font-size: .85rem; }
+    label { display: block; margin: .6rem 0 .2rem; font-weight: 600; }
+    input { padding: .45rem; width: min(360px, 100%); box-sizing: border-box; }
+    code { font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Enterprise Identity &middot; Account Recovery</h1>
+    {{if .Session}}
+    <nav>
+      {{if .Session.Admin}}<a href="/admin">Admin</a>{{else}}<a href="/console">My codes</a>{{end}}
+      <form class="inline" method="post" action="/logout"><button class="button" type="submit">Sign out ({{.Session.Username}})</button></form>
+    </nav>
+    {{end}}
+  </header>
+  {{block "content" .}}{{end}}
+</body>
+</html>{{end}}

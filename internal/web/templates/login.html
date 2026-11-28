@@ -1,0 +1,15 @@
+{{define "title"}}Sign in{{end}}
+{{define "content"}}
+<div class="card">
+  <h2>Sign in</h2>
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <form method="post" action="/login">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <p><button class="button" type="submit">Sign in</button></p>
+  </form>
+  <p class="muted">Locked out? Use a recovery code on the <a href="/redeem">account recovery page</a>.</p>
+</div>
+{{end}}
