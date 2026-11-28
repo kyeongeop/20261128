@@ -1,0 +1,25 @@
+[package]
+name = "archive_check"
+version = "0.1.0"
+edition = "2021"
+description = "发布制品压缩包结构检查（tar 成员级校验与版本结构对比）"
+
+[lib]
+name = "archive_check"
+path = "src/lib.rs"
+
+[[bin]]
+name = "archive-check"
+path = "src/main.rs"
+
+[[bin]]
+name = "make_fixtures"
+path = "src/bin/make_fixtures.rs"
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+object = { version = "0.36", features = ["std", "read", "write"] }
+
+[profile.release]
+panic = "unwind"
