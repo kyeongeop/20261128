@@ -1,0 +1,11 @@
+[package]
+name = "repro-compare"
+version = "0.1.0"
+edition = "2021"
+description = "Reproducible build comparison page for the release artifact platform"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+object = "0.36"

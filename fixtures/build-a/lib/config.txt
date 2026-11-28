@@ -1,0 +1,4 @@
+app=release-app
+version=1.4.2
+built_at=2026-11-28T04:33:16Z
+builder=builder-a

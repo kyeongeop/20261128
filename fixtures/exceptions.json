@@ -1,0 +1,20 @@
+{
+  "exceptions": [
+    {
+      "id": "EXC-0001",
+      "category": "toolchain",
+      "path_pattern": "bin/*",
+      "reason": "Accepted gcc minor-version skew between build machines until the fleet is re-imaged.",
+      "created_by": "admin@example.com",
+      "expires_at": "2027-06-01T00:00:00Z"
+    },
+    {
+      "id": "EXC-0002",
+      "category": "unexplained",
+      "path_pattern": "lib/*",
+      "reason": "Legacy waiver kept as an expired example; must no longer apply.",
+      "created_by": "admin@example.com",
+      "expires_at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}
