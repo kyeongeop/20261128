@@ -1,0 +1,167 @@
+:root {
+  color-scheme: light;
+  --ink: #17211b;
+  --muted: #66746b;
+  --line: #dbe3dd;
+  --panel: #ffffff;
+  --canvas: #f2f5f1;
+  --accent: #126b45;
+  --accent-dark: #0c5033;
+  --danger: #a52a2a;
+  --warning: #8a5b00;
+  --ok: #1f6d45;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+main {
+  width: min(1120px, calc(100% - 32px));
+  margin: 32px auto 64px;
+}
+
+header, .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+h1 { margin: 4px 0 24px; font-size: clamp(28px, 4vw, 42px); }
+h2 { margin: 0 0 8px; font-size: 20px; }
+h3 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.subsection { margin-top: 18px; }
+
+.import-panel, .configuration {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 8px 30px rgba(23, 33, 27, .05);
+}
+
+.import-panel { margin-bottom: 32px; }
+
+textarea {
+  width: 100%;
+  min-height: 170px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+button, .file-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 15px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover { background: var(--accent-dark); }
+button:disabled { opacity: .55; cursor: wait; }
+button.secondary { background: #e3ece6; color: var(--accent-dark); }
+
+.file-button { background: #eef2ef; color: var(--ink); border: 1px solid var(--line); }
+.file-button input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+
+.message {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #edf6f0;
+  color: var(--ok);
+}
+
+.message.error { background: #fbeeee; color: var(--danger); }
+
+.configuration-list { display: grid; gap: 16px; margin-top: 14px; }
+.empty { color: var(--muted); margin: 0; }
+
+.config-top { display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: end; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge.healthy, .badge.active { background: #e3f4e9; color: var(--ok); }
+.badge.overlap { background: #e8f0ff; color: #2456a6; }
+.badge.degraded, .badge.pending { background: #fff2d5; color: var(--warning); }
+.badge.unavailable, .badge.expired, .badge.stale { background: #fbe7e7; color: var(--danger); }
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.metric { border-top: 1px solid var(--line); padding-top: 10px; }
+.metric-label { color: var(--muted); font-size: 12px; }
+.metric-value { font-size: 14px; overflow-wrap: anywhere; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+
+.endpoint-list { margin: 6px 0 16px; padding-left: 18px; color: var(--muted); overflow-wrap: anywhere; }
+
+.impact {
+  margin-top: 18px;
+  border-radius: 10px;
+  padding: 14px;
+  background: #f7f9f6;
+  border-left: 4px solid var(--accent);
+}
+
+.impact.partial { border-left-color: var(--warning); background: #fffaf0; }
+.impact.full { border-left-color: var(--danger); background: #fff4f4; }
+.impact-title { font-weight: 750; margin-bottom: 4px; }
+
+.muted { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 680px) {
+  main { width: min(100% - 20px, 1120px); margin-top: 20px; }
+  .import-panel, .configuration { padding: 16px; }
+  .config-top { flex-direction: column; }
+  .badges { justify-content: start; }
+}

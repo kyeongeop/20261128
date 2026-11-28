@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业身份管理控制台</title>
+  <link rel="stylesheet" href="/console.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">企业身份管理控制台</p>
+        <h1>SAML 身份提供方</h1>
+      </div>
+      <button id="refresh-button" class="secondary" type="button">刷新状态</button>
+    </header>
+    <section class="import-panel">
+      <h2>导入 SAML 元数据</h2>
+      <p>粘贴身份提供方元数据 XML，或上传元数据文件。导入时保留尚未到期的旧证书，并在控制台展示证书重叠和过期影响范围。</p>
+      <textarea id="metadata-input" spellcheck="false" placeholder="&lt;EntityDescriptor ...&gt;"></textarea>
+      <div class="actions">
+        <label class="file-button">
+          选择 XML 文件
+          <input id="metadata-file" type="file" accept=".xml,application/xml,text/xml">
+        </label>
+        <button id="import-button" type="button">导入元数据</button>
+      </div>
+      <div id="import-message" class="message" hidden></div>
+    </section>
+    <section>
+      <div class="section-heading">
+        <h2>身份提供方配置</h2>
+        <span id="generated-at" class="muted"></span>
+      </div>
+      <div id="configurations" class="configuration-list">
+        <p class="empty">正在加载配置…</p>
+      </div>
+    </section>
+  </main>
+  <script src="/console.js"></script>
+</body>
+</html>
