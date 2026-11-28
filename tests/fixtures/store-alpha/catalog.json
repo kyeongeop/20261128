@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "channels": {
+    "stable": [
+      {
+        "versionId": "app@1.0.0",
+        "artifact": "app",
+        "version": "1.0.0",
+        "packagePath": "packages/app/1.0.0/app-bin",
+        "publishedBy": "fixture",
+        "publishedAt": "1764000000"
+      }
+    ],
+    "beta": [
+      {
+        "versionId": "app@1.0.0",
+        "artifact": "app",
+        "version": "1.0.0",
+        "packagePath": "packages/app/1.0.0/app-bin",
+        "publishedBy": "fixture",
+        "publishedAt": "1764000000"
+      },
+      {
+        "versionId": "app@1.1.0",
+        "artifact": "app",
+        "version": "1.1.0",
+        "packagePath": "packages/app/1.1.0/app-bin",
+        "publishedBy": "fixture",
+        "publishedAt": "1764000100"
+      }
+    ],
+    "canary": []
+  }
+}
