@@ -1,0 +1,7 @@
+# Local repository data (tokens, packages, audit log) never belongs in git.
+/data/
+
+# Build artifacts
+/pkgrepo
+*.test
+*.out
