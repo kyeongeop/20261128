@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>事故时间线 · 主机时钟校准</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b111d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%234cc9f0' stroke-width='2'/%3E%3Cpath d='M16 10v6l4 2' fill='none' stroke='%234cc9f0' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="事故时间线首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="img">
+          <circle cx="16" cy="16" r="11"></circle>
+          <path d="M16 8v8l5 3"></path>
+          <path d="M6 8h4M22 8h4"></path>
+        </svg>
+      </span>
+      <span>
+        <strong>CHRONO</strong>
+        <small>事故时间线</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="live-dot"><i></i> 时钟校准已启用</span>
+      <span class="topbar-separator"></span>
+      <span id="topbarIncident">INC—</span>
+      <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="incident-hero" id="incidentHero" aria-busy="true">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="severity-pill" id="severityPill">严重</span>
+          <span id="incidentId">正在载入事件...</span>
+        </div>
+        <h1 id="incidentTitle">事故时间线</h1>
+        <p id="incidentSummary">正在读取主机时钟样本并还原事件顺序。</p>
+        <div class="incident-time">
+          <span class="clock-icon" aria-hidden="true">◷</span>
+          <span id="incidentTime">—</span>
+          <span class="timezone" id="incidentTimezone">Asia/Shanghai</span>
+        </div>
+      </div>
+      <div class="hero-stats" id="heroStats" aria-label="事故统计"></div>
+    </section>
+
+    <section class="workspace">
+      <div class="timeline-column">
+        <div class="timeline-toolbar">
+          <div>
+            <div class="section-kicker">统一事故时间线</div>
+            <h2 id="timelineHeading">校准后时间</h2>
+            <p id="timelineSubheading">按各主机估计偏移还原为可信参考时间。</p>
+          </div>
+          <div class="toolbar-actions">
+            <span class="order-badge" id="orderBadge" hidden></span>
+            <div class="segmented" role="group" aria-label="时间视图切换">
+              <button type="button" data-view="raw" aria-pressed="false">
+                原始主机时钟
+              </button>
+              <button type="button" data-view="corrected" aria-pressed="true" class="active">
+                校准后时间
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="view-note" id="viewNote"></div>
+        <div class="timeline" id="timeline" aria-live="polite"></div>
+      </div>
+
+      <aside class="clock-sidebar" aria-labelledby="clockTitle">
+        <div class="sidebar-heading">
+          <div>
+            <div class="section-kicker">偏移估计</div>
+            <h2 id="clockTitle">主机时钟</h2>
+          </div>
+          <span class="method-pill">95% CI</span>
+        </div>
+        <p class="sidebar-intro">
+          偏移 = 可信参考时间 − 主机原始时间。每段使用稳健中位数估计，
+          超过 10 秒的突变会切分为新的时钟时段。
+        </p>
+        <div class="host-list" id="hostList"></div>
+        <div class="method-note">
+          <strong>估计方法</strong>
+          <span>中位数 + MAD 稳健区间；检测到设备时钟跳变时自动生成时间断点。</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
