@@ -1,0 +1,4 @@
+BulletinID,CVE,Advisory Title,Details,Package Type,Component,CPE23URI,Affected Versions,Patched In,Rating,CVSS3 Vector,CVSS3 Score,Links
+VND-2026-042,CVE-2026-9003,SQL injection in report builder,Unsanitized filter parameters reach the reporting database.,pypi,internal-reportlib,,">= 3.0, < 3.4.2",3.4.2,high,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N,7.1,https://vendor.example.com/advisories/VND-2026-042
+VND-2026-042,CVE-2026-9003,SQL injection in report builder,Unsanitized filter parameters reach the reporting database.,deb,,cpe:2.3:o:acme:report-appliance:12.4:*:*:*:*:*:*:*:*,<= 12.4,,high,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N,7.1,https://vendor.example.com/advisories/VND-2026-042
+VND-2026-043,CVE-2026-9004,Denial of service in cache daemon,A malformed cache key triggers an infinite loop.,npm,cache-demon,,>= 0.9.0; < 1.2.0,1.2.0,medium,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H,7.5,https://vendor.example.com/advisories/VND-2026-043

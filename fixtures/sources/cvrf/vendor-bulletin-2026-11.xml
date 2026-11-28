@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cvrfdoc xmlns="http://www.icasi.org/CVRF/schema/cvrf/1.2">
+  <DocumentTitle>Acme Security Bulletin 2026-11</DocumentTitle>
+  <DocumentTracking>
+    <Identification>
+      <ID>ACME-SB-2026-11</ID>
+    </Identification>
+    <Status>Final</Status>
+    <Version>1</Version>
+  </DocumentTracking>
+  <ProductTree>
+    <Branch Type="Product Name" Name="Acme Gateway">
+      <FullProductName ProductID="PID-001">Acme Gateway 7.x</FullProductName>
+    </Branch>
+    <Branch Type="Product Version" Name="7.2">
+      <FullProductName ProductID="PID-002"
+        >Acme Gateway 7.2</FullProductName>
+      <ProductIdentificationHelpers>
+        <ProductIdentificationHelper
+          CPE="cpe:2.3:a:acme:gateway:7.2:*:*:*:*:*:*:*" />
+      </ProductIdentificationHelpers>
+    </Branch>
+    <Branch Type="Product Version" Name="8.0">
+      <FullProductName ProductID="PID-003"
+        >Acme Gateway 8.0</FullProductName>
+      <ProductIdentificationHelpers>
+        <ProductIdentificationHelper
+          CPE="cpe:2.3:a:acme:gateway:8.0:*:*:*:*:*:*:*" />
+      </ProductIdentificationHelpers>
+    </Branch>
+  </ProductTree>
+  <Vulnerability ord="1">
+    <Title>Authentication bypass in Acme Gateway admin console</Title>
+    <CVE>CVE-2026-9002</CVE>
+    <Notes>
+      <Note Type="Description" Title="Description"
+        >Session tokens issued before rotation remain valid after an
+        administrator password reset, allowing authentication bypass.</Note>
+    </Notes>
+    <CVSSScoreSets>
+      <ScoreSet>
+        <BaseScore>8.1</BaseScore>
+        <Vector>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N</Vector>
+      </ScoreSet>
+    </CVSSScoreSets>
+    <ProductStatuses>
+      <Status Type="Known Affected">
+        <ProductID>PID-002</ProductID>
+        <ProductID>PID-003</ProductID>
+      </Status>
+    </ProductStatuses>
+    <Threats>
+      <Threat Type="Severity">
+        <Description>high</Description>
+      </Threat>
+    </Threats>
+    <References>
+      <Reference
+        URL="https://security.example.com/bulletins/ACME-SB-2026-11">
+        <Description>Acme Security Bulletin 2026-11</Description>
+      </Reference>
+    </References>
+  </Vulnerability>
+  <Vulnerability ord="2">
+    <Title>Information disclosure via verbose error pages</Title>
+    <Notes>
+      <Note Type="Description" Title="Description"
+        >Error pages include stack traces with internal hostnames.</Note>
+    </Notes>
+    <Threats>
+      <Threat Type="Severity">
+        <Description>low</Description>
+      </Threat>
+    </Threats>
+    <ProductStatuses>
+      <Status Type="Known Affected">
+        <ProductID>PID-001</ProductID>
+      </Status>
+    </ProductStatuses>
+  </Vulnerability>
+</cvrfdoc>

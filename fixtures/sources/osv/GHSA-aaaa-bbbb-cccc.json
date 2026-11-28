@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "GHSA-aaaa-bbbb-cccc",
+  "modified": "2026-11-20T10:00:00Z",
+  "published": "2026-11-18T09:00:00Z",
+  "aliases": ["CVE-2026-9001"],
+  "summary": "Remote code execution in acme-router path matching",
+  "details": "A crafted request path can bypass the ACL in acme-router and execute arbitrary template code.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "acme-router",
+        "purl": "pkg:npm/acme-router"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            { "introduced": "0" },
+            { "fixed": "2.4.1" }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "acme-router-legacy"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            { "introduced": "1.0.0" },
+            { "last_affected": "1.8.7" }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://github.com/acme/router/security/advisories/GHSA-aaaa-bbbb-cccc"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/acme-router"
+    }
+  ]
+}
