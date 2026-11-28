@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>团队文件共享</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, "PingFang SC", sans-serif; }
+    body { margin: 0; background: #f5f6f8; color: #1f2430; }
+    header { background: #1f3a5f; color: #fff; padding: 16px 24px; }
+    main { max-width: 880px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid #e2e5ea; border-radius: 10px;
+            padding: 20px; margin-bottom: 20px; }
+    h2 { margin: 0 0 14px; font-size: 17px; }
+    label { display: block; font-size: 13px; color: #55606e; margin: 10px 0 4px; }
+    input { width: 100%; padding: 8px 10px; border: 1px solid #c6ccd4;
+            border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    button { margin-top: 14px; background: #2563eb; color: #fff; border: 0;
+             border-radius: 6px; padding: 9px 18px; font-size: 14px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #eceef2; }
+    th { color: #66717f; font-weight: 600; font-size: 12px; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hint { color: #7a8493; font-size: 12px; margin-top: 8px; }
+    #msg { font-size: 13px; margin-top: 10px; }
+    .err { color: #b91c1c; }
+    .ok { color: #15803d; }
+  </style>
+</head>
+<body>
+  <header><strong>团队文件共享</strong></header>
+  <main>
+    <section class="card">
+      <h2>登记新文件</h2>
+      <form id="create-form">
+        <label for="name">文件名</label>
+        <input id="name" name="name" required placeholder="brief.pdf">
+        <label for="path">所在路径</label>
+        <input id="path" name="path" required placeholder="/teams/design/brief.pdf">
+        <label for="owner">所有者 ID</label>
+        <input id="owner" name="owner_id" required placeholder="user_owner">
+        <button type="submit">登记文件</button>
+      </form>
+      <div id="msg"></div>
+    </section>
+    <section class="card">
+      <h2>文件列表</h2>
+      <table>
+        <thead><tr><th>文件名</th><th>路径</th><th>所有者</th><th>访问时间线</th></tr></thead>
+        <tbody id="files"></tbody>
+      </table>
+      <p class="hint">点击「打开时间线」进入文件详情页，按用户、动作和时间段筛选访问记录。</p>
+    </section>
+  </main>
+  <script>
+    const msg = document.getElementById("msg");
+
+    async function loadFiles() {
+      const res = await fetch("/api/files");
+      const files = await res.json();
+      const tbody = document.getElementById("files");
+      tbody.innerHTML = "";
+      for (const f of files) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td></td><td></td><td></td><td><a>打开时间线</a></td>`;
+        tr.children[0].textContent = f.name;
+        tr.children[1].textContent = f.path;
+        tr.children[2].textContent = f.owner_id;
+        const link = tr.querySelector("a");
+        link.href = `/files/${encodeURIComponent(f.id)}`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    document.getElementById("create-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.className = "";
+      msg.textContent = "";
+      const payload = {
+        name: document.getElementById("name").value,
+        path: document.getElementById("path").value,
+        owner_id: document.getElementById("owner").value,
+      };
+      const res = await fetch("/api/files", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        msg.className = "err";
+        msg.textContent = body.error || "登记失败";
+        return;
+      }
+      msg.className = "ok";
+      msg.textContent = "已登记：" + body.file.id;
+      e.target.reset();
+      await loadFiles();
+    });
+
+    loadFiles().catch((err) => {
+      msg.className = "err";
+      msg.textContent = String(err);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文件访问时间线</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, "PingFang SC", sans-serif; }
+    body { margin: 0; background: #f5f6f8; color: #1f2430; }
+    header { background: #1f3a5f; color: #fff; padding: 16px 24px; }
+    header a { color: #bfd4f2; font-size: 13px; }
+    main { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid #e2e5ea; border-radius: 10px;
+            padding: 20px; margin-bottom: 20px; }
+    h2 { margin: 0 0 12px; font-size: 17px; }
+    .meta { font-size: 13px; color: #55606e; display: flex; gap: 24px; flex-wrap: wrap; }
+    .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .filters label { display: block; font-size: 12px; color: #55606e; margin-bottom: 4px; }
+    select, input { width: 100%; padding: 8px 10px; border: 1px solid #c6ccd4;
+                    border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; }
+    button { background: #2563eb; color: #fff; border: 0; border-radius: 6px;
+             padding: 9px 18px; font-size: 14px; cursor: pointer; }
+    button.secondary { background: #e5e9f0; color: #2b3442; }
+    button.danger { background: #dc2626; padding: 5px 12px; font-size: 12px; }
+    button:hover { filter: brightness(0.94); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eceef2;
+             vertical-align: top; }
+    th { color: #66717f; font-weight: 600; font-size: 12px; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px;
+             font-size: 12px; color: #fff; }
+    .created { background: #15803d; } .authorized { background: #2563eb; }
+    .previewed { background: #7c3aed; } .downloaded { background: #d97706; }
+    .revoked { background: #dc2626; } .moved { background: #475569; }
+    code { background: #f1f3f6; padding: 1px 5px; border-radius: 4px;
+           font-size: 12px; word-break: break-all; }
+    .key { max-width: 210px; }
+    .muted { color: #7a8493; font-size: 12px; }
+    .err { color: #b91c1c; font-size: 13px; }
+    .ok { color: #15803d; font-size: 13px; }
+    form.inline { display: inline; }
+    .report-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .report-grid label { display: block; font-size: 12px; color: #55606e; margin-bottom: 4px; }
+    #highlight { outline: 3px solid #fde68a; }
+    :target { outline: 3px solid #fde68a; animation: flash 1.2s ease; }
+    @keyframes flash { from { background: #fef3c7; } to { background: transparent; } }
+  </style>
+</head>
+<body>
+  <header><a href="/">← 返回文件列表</a></header>
+  <main>
+    <section class="card">
+      <h2 id="title">文件详情</h2>
+      <div class="meta" id="meta"></div>
+    </section>
+
+    <section class="card">
+      <h2>筛选访问时间线</h2>
+      <div class="filters">
+        <div>
+          <label for="f-actor">用户 ID</label>
+          <input id="f-actor" placeholder="如 user_7">
+        </div>
+        <div>
+          <label for="f-action">动作</label>
+          <select id="f-action"><option value="">全部动作</option></select>
+        </div>
+        <div>
+          <label for="f-from">开始时间（本地）</label>
+          <input id="f-from" type="datetime-local">
+        </div>
+        <div>
+          <label for="f-to">结束时间（本地）</label>
+          <input id="f-to" type="datetime-local">
+        </div>
+      </div>
+      <div class="actions">
+        <button id="apply">应用筛选</button>
+        <button class="secondary" id="reset" type="button">清空</button>
+        <span id="filter-msg" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>版本</h2>
+      <table>
+        <thead><tr><th>版本号</th><th>版本 ID</th><th>标签</th><th>创建时间 (UTC)</th></tr></thead>
+        <tbody id="versions"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>访问记录</h2>
+      <table>
+        <thead>
+          <tr><th>时间 (UTC)</th><th>动作</th><th>用户</th><th>说明</th>
+              <th>版本</th><th>去重键</th><th></th></tr>
+        </thead>
+        <tbody id="timeline"></tbody>
+      </table>
+      <p id="empty" class="muted" hidden>没有匹配的事件。</p>
+    </section>
+
+    <section class="card">
+      <h2>上报事件（重复上报自动去重）</h2>
+      <div class="report-grid">
+        <div><label for="r-action">动作</label><select id="r-action"></select></div>
+        <div><label for="r-actor">用户 ID</label><input id="r-actor" placeholder="user_7"></div>
+        <div><label for="r-version">关联版本</label><select id="r-version"></select></div>
+        <div><label for="r-target">目标用户（授权/撤销）</label><input id="r-target"></div>
+        <div><label for="r-from-path">原路径（移动）</label><input id="r-from-path"></div>
+        <div><label for="r-to-path">新路径（移动）</label><input id="r-to-path"></div>
+        <div><label for="r-time">发生时间（本地，留空=现在）</label>
+             <input id="r-time" type="datetime-local"></div>
+        <div><label for="r-client">幂等键 ClientID（可选）</label>
+             <input id="r-client" placeholder="report-uuid"></div>
+        <div><label for="r-detail">备注</label><input id="r-detail"></div>
+      </div>
+      <div class="actions">
+        <button id="report">上报事件</button>
+        <button class="secondary" id="add-version" type="button">登记新版本</button>
+        <span id="report-msg"></span>
+      </div>
+    </section>
+  </main>
+  <script src="/static/detail.js"></script>
+</body>
+</html>
