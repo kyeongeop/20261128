@@ -1,0 +1,38 @@
+{
+  "actions": [
+    { "id": "users.read", "sensitive": false },
+    { "id": "users.create", "sensitive": false },
+    { "id": "users.delete", "sensitive": true },
+    { "id": "roles.read", "sensitive": false },
+    { "id": "roles.assign", "sensitive": true },
+    { "id": "audit.read", "sensitive": false },
+    { "id": "audit.export", "sensitive": true },
+    { "id": "billing.manage", "sensitive": true }
+  ],
+  "roles": [
+    {
+      "id": "viewer",
+      "name": "只读查看者",
+      "actions": ["users.read", "roles.read"],
+      "inherits": []
+    },
+    {
+      "id": "operator",
+      "name": "运维操作员",
+      "actions": ["users.create", "audit.read"],
+      "inherits": ["viewer"]
+    },
+    {
+      "id": "support",
+      "name": "客服支持",
+      "actions": ["audit.read"],
+      "inherits": ["viewer"]
+    },
+    {
+      "id": "support-lead",
+      "name": "客服主管",
+      "actions": ["users.create"],
+      "inherits": ["support"]
+    }
+  ]
+}
