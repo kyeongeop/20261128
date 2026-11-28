@@ -1,0 +1,135 @@
+{
+  "incidents": [
+    {
+      "id": "INC-2026-1127-01",
+      "title": "Billing service 5xx outage during traffic peak",
+      "description": "Circuit breaker opened after an upstream 5xx burst, causing checkout failures for roughly nine minutes.",
+      "occurred_at": "2026-11-27T09:03:40Z"
+    }
+  ],
+  "timeline_events": [
+    {
+      "incident_id": "INC-2026-1127-01",
+      "sequence": 1,
+      "event_time": "2026-11-27T07:55:00Z",
+      "actor": "ci-bot",
+      "action": "deploy",
+      "detail": "release-2026.11.27-r1 rolled out to production"
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "sequence": 2,
+      "event_time": "2026-11-27T09:02:41Z",
+      "actor": "monitoring",
+      "action": "alert",
+      "detail": "billing upstream p99 latency elevated to 1840ms"
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "sequence": 3,
+      "event_time": "2026-11-27T09:03:12Z",
+      "actor": "billing",
+      "action": "error-burst",
+      "detail": "37 upstream 5xx responses within 30 seconds"
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "sequence": 4,
+      "event_time": "2026-11-27T09:03:40Z",
+      "actor": "gateway",
+      "action": "circuit-open",
+      "detail": "billing circuit breaker opened, checkout path failing"
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "sequence": 5,
+      "event_time": "2026-11-27T09:20:00Z",
+      "actor": "li.wei",
+      "action": "hotfix",
+      "detail": "hotfix-2026.11.27-h1 deployed, retry budget reduced"
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "sequence": 6,
+      "event_time": "2026-11-27T09:12:55Z",
+      "actor": "gateway",
+      "action": "circuit-close",
+      "detail": "billing circuit breaker closed after recovery probes"
+    }
+  ],
+  "evidence_sources": [
+    {
+      "incident_id": "INC-2026-1127-01",
+      "name": "api-gateway-logs",
+      "source_type": "log-bucket",
+      "location": "s3://oncall-evidence/inc-2026-1127-01/gateway/",
+      "collected_at": "2026-11-27T10:05:00Z",
+      "config": {
+        "retention_days": 365,
+        "collector": "log-archiver v3.2",
+        "bucket_owner": "platform-oncall",
+        "immutable_versioning": true
+      }
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "name": "deploy-records",
+      "source_type": "ci-system",
+      "location": "https://ci.internal.example/releases?service=billing",
+      "collected_at": "2026-11-27T10:07:00Z",
+      "config": {
+        "collector": "ci-export v1.8",
+        "signed_commits_only": true
+      }
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "name": "grafana-dashboards",
+      "source_type": "monitoring",
+      "location": "https://grafana.internal.example/d/billing-5xx",
+      "collected_at": "2026-11-27T10:09:00Z",
+      "config": {
+        "collector": "grafana-snapshot v0.9",
+        "panel_window": "2026-11-27T08:30:00Z/2026-11-27T09:30:00Z"
+      }
+    }
+  ],
+  "evidence_files": [
+    {
+      "incident_id": "INC-2026-1127-01",
+      "source_name": "api-gateway-logs",
+      "relative_path": "logs/api-gateway.log",
+      "path": "evidence/logs/api-gateway.log",
+      "media_type": "text/plain"
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "source_name": "deploy-records",
+      "relative_path": "logs/deploy-history.txt",
+      "path": "evidence/logs/deploy-history.txt",
+      "media_type": "text/plain"
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "source_name": "api-gateway-logs",
+      "relative_path": "configs/billing.yaml",
+      "path": "evidence/configs/billing.yaml",
+      "media_type": "text/yaml"
+    },
+    {
+      "incident_id": "INC-2026-1127-01",
+      "source_name": "grafana-dashboards",
+      "relative_path": "screenshots/grafana-5xx-panel.txt",
+      "path": "evidence/screenshots/grafana-5xx-panel.txt",
+      "media_type": "text/plain"
+    }
+  ],
+  "exporters": [
+    {
+      "id": "EMP-1042",
+      "name": "Zhang Min",
+      "team": "Platform SRE - Incident Response",
+      "email": "zhang.min@example.com"
+    }
+  ]
+}

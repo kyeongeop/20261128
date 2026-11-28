@@ -1,0 +1,7 @@
+2026-11-27T08:14:02Z INFO  gateway starting up workers=4
+2026-11-27T08:14:09Z INFO  health check passed
+2026-11-27T09:02:41Z WARN  upstream latency elevated service=billing p99=1840ms
+2026-11-27T09:03:12Z ERROR upstream 5xx burst service=billing errors=37
+2026-11-27T09:03:40Z ERROR circuit breaker opened service=billing
+2026-11-27T09:11:07Z INFO  circuit breaker half-open service=billing
+2026-11-27T09:12:55Z INFO  circuit breaker closed service=billing

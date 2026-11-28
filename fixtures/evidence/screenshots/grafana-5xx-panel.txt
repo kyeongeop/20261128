@@ -1,0 +1,4 @@
+Grafana panel export (text representation)
+Panel: billing / 5xx rate
+Window: 2026-11-27T08:30:00Z to 2026-11-27T09:30:00Z
+Peak 5xx rate: 18.4% at 09:03:30Z
