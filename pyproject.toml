@@ -1,0 +1,30 @@
+[project]
+name = "vuln-triage-workbench"
+version = "0.1.0"
+description = "Vulnerability triage workbench with configurable fix-deadline policy"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+ignore = ["B008"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+where = ["."]
