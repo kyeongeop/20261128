@@ -1,0 +1,19 @@
+{
+  "unknown_sni": "reject",
+  "default_certificate": {
+    "cert_file": "../certs/default.pem",
+    "key_file": "../certs/default-key.pem"
+  },
+  "routes": [
+    {
+      "domains": ["api.example.com"],
+      "cert_file": "../certs/api.example.com.pem",
+      "key_file": "../certs/api.example.com-key.pem"
+    },
+    {
+      "domains": ["*.apps.example.com"],
+      "cert_file": "../certs/star.apps.example.com.pem",
+      "key_file": "../certs/star.apps.example.com-key.pem"
+    }
+  ]
+}
