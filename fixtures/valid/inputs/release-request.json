@@ -1,0 +1,53 @@
+{
+  "project": {
+    "name": "edge-gateway",
+    "version": "4.2.0"
+  },
+  "packages": [
+    {
+      "name": "serde",
+      "version": "1.0.197",
+      "package_manager": "cargo",
+      "vendored": false
+    },
+    {
+      "name": "serde",
+      "version": "1.0.210",
+      "package_manager": "cargo",
+      "vendored": false
+    },
+    {
+      "name": "ring",
+      "version": "0.17.8",
+      "package_manager": "cargo",
+      "vendored": true
+    },
+    {
+      "name": "ring",
+      "version": "0.17.8",
+      "package_manager": "cargo",
+      "vendored": false
+    },
+    {
+      "name": "tokio",
+      "version": "1.40.0",
+      "package_manager": "cargo"
+    }
+  ],
+  "build": {
+    "profile": "release-lto",
+    "target": "x86_64-unknown-linux-gnu",
+    "rustc": "1.100.0",
+    "features": ["metrics", "tls"],
+    "flags": ["-C", "lto=fat"],
+    "source_revision": "ff17fcf8c123b039bee6a390cf117f5263b98ab8",
+    "builder": "platform-pipeline"
+  },
+  "artifacts": [
+    "bin/app",
+    "bin/app.wasm",
+    "lib/libapp.a",
+    "dist/notes.txt.gz",
+    "dist/manifest.txt"
+  ]
+}
